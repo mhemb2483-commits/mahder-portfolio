@@ -1,0 +1,120 @@
+/* ===== Theme colours (light mode default) ===== */
+:root {
+  --accent: #0d6efd;
+  --accent-dark: #0a58ca;
+  --bg: #ffffff;
+  --bg-alt: #f4f7fb;
+  --text: #212529;
+  --text-muted: #6c757d;
+  --card-bg: #ffffff;
+  --border: #dee2e6;
+}
+
+/* Dark mode: JavaScript adds the class "dark-mode" to <body> */
+body.dark-mode {
+  --bg: #121826;
+  --bg-alt: #1a2234;
+  --text: #e8ecf3;
+  --text-muted: #a3adc2;
+  --card-bg: #222c42;
+  --border: #33415e;
+  --accent: #5aa2ff;
+  --accent-dark: #3d8bf0;
+}
+
+html { scroll-behavior: smooth; }            /* smooth scrolling for nav links */
+section[id], #projects { scroll-margin-top: 70px; }     /* stops the fixed navbar covering titles */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  transition: background-color .3s, color .3s;
+}
+
+.py-6 { padding-top: 5rem; padding-bottom: 5rem; }
+.alt-bg { background-color: var(--bg-alt); }
+.text-accent { color: var(--accent); }
+.text-muted-custom { color: var(--text-muted); }
+
+/* ===== Navbar ===== */
+.custom-navbar {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  transition: background-color .3s;
+}
+.custom-navbar .navbar-brand { color: var(--text); font-size: 1.4rem; }
+.custom-navbar .nav-link { color: var(--text); font-weight: 500; }
+.custom-navbar .nav-link:hover { color: var(--accent); }
+.custom-navbar .navbar-toggler { border-color: var(--border); }
+body.dark-mode .navbar-toggler-icon { filter: invert(1); }
+
+/* ===== Buttons ===== */
+.btn-accent { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover, .btn-accent.active { background-color: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn-outline-accent { color: var(--accent); border-color: var(--accent); background: transparent; }
+.btn-outline-accent:hover { background-color: var(--accent); color: #fff; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  padding-top: 90px;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+}
+.greeting { color: var(--accent); font-weight: 600; letter-spacing: .5px; }
+.profile-img {
+  width: 280px; height: 280px; object-fit: cover;
+  border: 6px solid var(--accent);
+}
+
+/* ===== Section titles ===== */
+.section-title { font-weight: 700; position: relative; padding-bottom: .8rem; margin-bottom: 1rem; }
+.section-title::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 60px; height: 4px; background: var(--accent); border-radius: 2px;
+}
+
+/* ===== Cards ===== */
+.info-card, .project-card {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform .25s, box-shadow .25s, background-color .3s;
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+
+/* ===== Skills ===== */
+.progress { height: 12px; background-color: var(--border); }
+.progress-bar { background-color: var(--accent); }
+.skill-badge { background-color: var(--accent); color: #fff; font-weight: 500; margin: .15rem; padding: .5em .8em; }
+
+/* ===== Form ===== */
+.form-control {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.form-control:focus {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.2);
+}
+.form-control.is-invalid { border-color: #dc3545; }
+.form-control.is-valid { border-color: #198754; }
+#formFeedback.error { color: #dc3545; }
+#formFeedback.success { color: #198754; }
+
+/* ===== Footer ===== */
+.site-footer { background-color: #0f1626; color: #cfd6e6; }
+.site-footer a { color: #8bbcff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.social-link { margin: 0 .75rem; }
+
+/* ===== Small screens ===== */
+@media (max-width: 575.98px) {
+  .profile-img { width: 200px; height: 200px; }
+  .py-6 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+}
